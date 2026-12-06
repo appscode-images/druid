@@ -29,7 +29,9 @@ FROM --platform=linux/amd64 maven:3.8.6-jdk-11-slim as builder
 # This can be unset if the tarball was already built outside of Docker
 ARG BUILD_FROM_SOURCE="true"
 
-RUN export DEBIAN_FRONTEND=noninteractive \
+# Debian bullseye has been moved to archive.debian.org
+RUN sed -i 's|http://deb.debian.org|http://archive.debian.org|g' /etc/apt/sources.list \
+    && export DEBIAN_FRONTEND=noninteractive \
     && apt-get -qq update \
     && apt-get -qq -y install --no-install-recommends python3 python3-yaml
 
